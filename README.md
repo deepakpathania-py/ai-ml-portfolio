@@ -1,5 +1,5 @@
-# ai-ml-portfolio
-A collection of AI/ML projects and their live demos
+# AI/ML Journey-Portfolio
+A collection of AI/ML projects and their live demos which I learned over time.
 
 ## Projects
 
