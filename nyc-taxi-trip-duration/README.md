@@ -175,10 +175,33 @@ You need Python 3.11 or later, and about 5 GB of free disk space.
 
 ```bash
 pip install -r requirements.txt
+python prepare_data.py
 jupyter lab nyc_taxi_trip_duration.ipynb
 ```
 
-Run all cells. The first run downloads the 27 TLC files (1.5 GB) into `data/`. The working database is created in `tlc_work` in your home folder, and figures are saved to `results_v3/`.
+Then run all cells. The working database is created in `tlc_work` in your home folder, and figures are saved to `results_v3/`.
+
+### Get the data
+
+The data is not stored in this repository because of its size. `prepare_data.py` downloads it from the TLC and checks that every file is complete and has the columns the notebook needs.
+
+| Command | What it does |
+|---|---|
+| `python prepare_data.py` | Downloads missing files into `data/` (about 1.5 GB), then checks them |
+| `python prepare_data.py --check` | Checks files you already have, without downloading |
+| `python prepare_data.py --standardise` | Also writes copies to `data_standardised/` (about 1 GB) |
+
+**To download by hand instead:**
+
+1. Open the [TLC Trip Record Data page](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
+2. For each month from January 2023 to March 2025, download **Yellow Taxi Trip Records**.
+3. Further down the page, download the **Taxi Zone Lookup Table** (CSV).
+4. Save everything in `data/` without renaming, for example `yellow_tripdata_2023-01.parquet` and `taxi_zone_lookup.csv`.
+5. Run `python prepare_data.py --check`.
+
+**No conversion is needed for the notebook.** It reads the original files and handles their differences itself, as part of the analysis. The standardised copies are for reuse elsewhere: they give every month the same 11 columns and types, and they keep every row, including bad records.
+
+### Settings
 
 | Environment variable | Default | Purpose |
 |---|---|---|
@@ -191,6 +214,7 @@ Run all cells. The first run downloads the 27 TLC files (1.5 GB) into `data/`. T
 .
 ├── README.md                       this white paper
 ├── nyc_taxi_trip_duration.ipynb    full analysis, with outputs
+├── prepare_data.py                 downloads, checks and standardises the data
 ├── requirements.txt
 ├── .gitignore                      keeps data and databases out of Git
 └── figures/                        charts used in this paper

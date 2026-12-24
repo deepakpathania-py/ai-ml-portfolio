@@ -1,5 +1,6 @@
 # Data and databases are too large for Git and are re-created by the notebook
 data/
+data_standardised/
 tlc_work/
 results*/
 *.parquet
