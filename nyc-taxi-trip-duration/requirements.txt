@@ -1,0 +1,8 @@
+duckdb==2.0.1
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy
+matplotlib
+jinja2
+jupyterlab
+ipywidgets
