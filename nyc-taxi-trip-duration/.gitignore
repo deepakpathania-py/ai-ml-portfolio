@@ -10,3 +10,6 @@ results*/
 .ipynb_checkpoints/
 __pycache__/
 .venv/
+
+# Small files the demo app needs
+!app/assets/*.parquet

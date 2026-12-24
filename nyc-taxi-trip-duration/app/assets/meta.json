@@ -1,0 +1,43 @@
+{
+  "features": [
+    "hr",
+    "hour_sin",
+    "hour_cos",
+    "dow",
+    "is_holiday",
+    "is_off",
+    "pu",
+    "dz",
+    "pu_b",
+    "do_b",
+    "pu_airport",
+    "do_airport",
+    "same_zone",
+    "l_lookup",
+    "l_od",
+    "l_miles",
+    "l_n",
+    "zone_pace",
+    "city_pace",
+    "l_expected",
+    "pax_n",
+    "pax_missing"
+  ],
+  "median_minutes": 12.7,
+  "median_miles": 1.8,
+  "trip_edges": [
+    20,
+    200,
+    2000
+  ],
+  "minute_edges": [
+    8,
+    15,
+    25,
+    40
+  ],
+  "range_coverage": {
+    "test": 0.755,
+    "shift": 0.818
+  }
+}

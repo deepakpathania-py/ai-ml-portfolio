@@ -4,6 +4,8 @@
 
 Author: Deepak | December 2026 | Full analysis: [`nyc_taxi_trip_duration.ipynb`](nyc_taxi_trip_duration.ipynb)
 
+**Interactive demo:** predict a trip and explore congestion pricing. See [Try the demo](#12-try-the-demo).
+
 ---
 
 ## Executive summary
@@ -30,7 +32,8 @@ This project predicts how long a New York Yellow Taxi trip will take, using only
 9. [Recommendations](#9-recommendations)
 10. [Limitations](#10-limitations)
 11. [Run it yourself](#11-run-it-yourself)
-12. [References](#12-references)
+12. [Try the demo](#12-try-the-demo)
+13. [References](#13-references)
 
 ## 1. The problem
 
@@ -215,6 +218,8 @@ The data is not stored in this repository because of its size. `prepare_data.py`
 ├── README.md                       this white paper
 ├── nyc_taxi_trip_duration.ipynb    full analysis, with outputs
 ├── prepare_data.py                 downloads, checks and standardises the data
+├── build_app_data.py               creates the demo app's files
+├── app/                            interactive demo (Streamlit)
 ├── requirements.txt
 ├── .gitignore                      keeps data and databases out of Git
 └── figures/                        charts used in this paper
@@ -222,7 +227,30 @@ The data is not stored in this repository because of its size. `prepare_data.py`
 
 Training samples are chosen by hash, so the same trips are selected on every run. Small differences in the last decimals are possible between machines.
 
-## 12. References
+## 12. Try the demo
+
+The app has two tabs. The **trip predictor** compares the model with the simple lookup, shows a likely range and finds the best time to leave. The **congestion pricing explorer** compares any well-travelled route before and after the charge.
+
+![The trip predictor](figures/demo.png)
+
+To run it on your computer, from this folder:
+
+```bash
+pip install -r app/requirements.txt
+streamlit run app/app.py
+```
+
+It needs no data download: the model and summary tables are in `app/assets/` (about 3 MB).
+
+**What to know about its estimates**
+
+- It uses the boosted trees **without** recent traffic (4.33 minutes average test error), because a public demo has no live feed.
+- The likely range was built from validation trips to hold 80% of actual times. It held 75% on the autumn 2024 test trips and 82% in early 2025.
+- It declines to answer when neither the route nor the two boroughs have enough past trips.
+
+`python build_app_data.py` recreates the app's files after the notebook has been run.
+
+## 13. References
 
 - NYC Taxi and Limousine Commission. [TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
 - NYC Taxi and Limousine Commission. [Data Dictionary: Yellow Taxi Trip Records](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf), 18 March 2025.
