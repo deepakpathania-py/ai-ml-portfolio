@@ -9,7 +9,7 @@ import streamlit as st
 
 from predictor import ASSETS, DAYS, Predictor
 
-BLUE, ORANGE, GREY, MUTED = "#257de0", "#f47230", "#b8b8b8", "#666666"
+BLUE, ORANGE, GREY, MUTED = "#257de0", "#f47230", "#b8b8b8", "#808080"
 REPO = "https://github.com/deepakpathania-py/ai-ml-portfolio/tree/main/nyc-taxi-trip-duration"
 GROUPS = {"Inside zone": "inside the charging zone", "Crosses boundary": "crossing the zone boundary", "Never touches zone": "never touching the zone"}
 
