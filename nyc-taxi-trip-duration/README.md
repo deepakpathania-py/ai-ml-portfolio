@@ -4,7 +4,7 @@
 
 Author: Deepak | December 2026 | Full analysis: [`nyc_taxi_trip_duration.ipynb`](nyc_taxi_trip_duration.ipynb)
 
-**Interactive demo:** predict a trip and explore congestion pricing. See [Try the demo](#12-try-the-demo).
+**[Try the live demo](https://ai-ml-portfolio-deepakpathania.streamlit.app/)**: predict a trip and explore congestion pricing. The first load can take a moment.
 
 ---
 
@@ -228,6 +228,8 @@ The data is not stored in this repository because of its size. `prepare_data.py`
 Training samples are chosen by hash, so the same trips are selected on every run. Small differences in the last decimals are possible between machines.
 
 ## 12. Try the demo
+
+**Live app:** https://ai-ml-portfolio-deepakpathania.streamlit.app/
 
 The app has two tabs. The **trip predictor** compares the model with the simple lookup, shows a likely range and finds the best time to leave. The **congestion pricing explorer** compares any well-travelled route before and after the charge.
 
