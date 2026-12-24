@@ -1,0 +1,12 @@
+# Data and databases are too large for Git and are re-created by the notebook
+data/
+data_standardised/
+tlc_work/
+results*/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+.ipynb_checkpoints/
+__pycache__/
+.venv/
